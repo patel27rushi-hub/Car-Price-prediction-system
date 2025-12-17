@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ brand }} Prediction</title>
+
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 32px;
+            color: #00eaff;
+        }
+
+        .container {
+            width: 400px;
+            background-color: #111;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #00eaff55;
+        }
+
+        label {
+            font-size: 16px;
+            display: block;
+            margin-top: 12px;
+            color: white;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            background-color: #222;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #00eaff;
+            border: none;
+            color: black;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19ffff;
+        }
+
+        .price-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #222;
+            color: #00ff99;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>{{ brand }} Price Prediction</h2>
+
+    <div class="container">
+        <form method="POST">
+
+        <label>Select Model:</label>
+<input type="text" list="model-options" name="model" placeholder="Type or Select Model" required>
+
+<datalist id="model-options">
+    {% for m in models %}
+        <option value="{{ m }}">
+    {% endfor %}
+</datalist>
+
+          <label>Select Year:</label>
+<select name="year" required>
+    {% for y in years %}
+        <option value="{{ y }}">{{ y }}</option>
+    {% endfor %}
+</select>
+
+            <label>Fuel Type:</label>
+            <select name="fuel">
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <label>Kilometres Driven:</label>
+            <input type="number" name="kms" placeholder="Enter KM Driven" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if price %}
+        <div class="price-box">
+            Prediction: ₹{{ price }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
